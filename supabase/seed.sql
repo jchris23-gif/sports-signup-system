@@ -1,0 +1,96 @@
+insert into public.business_settings (
+  id,
+  business_name,
+  coach_name,
+  location,
+  booking_link,
+  payment_link,
+  phone,
+  email,
+  instagram
+) values (
+  '00000000-0000-0000-0000-000000000001',
+  'OC Elite Soccer Training',
+  'Coach Alex Rivera',
+  'Orange County, CA',
+  'https://calendly.com/oc-elite/demo-evaluation',
+  'https://buy.stripe.com/demo-training-package',
+  '(949) 555-0147',
+  'hello@ocelitesoccer.test',
+  'https://instagram.com/ocelitesoccer'
+)
+on conflict (id) do update set
+  business_name = excluded.business_name,
+  coach_name = excluded.coach_name,
+  location = excluded.location,
+  booking_link = excluded.booking_link,
+  payment_link = excluded.payment_link,
+  phone = excluded.phone,
+  email = excluded.email,
+  instagram = excluded.instagram,
+  updated_at = now();
+
+insert into public.leads (
+  parent_first_name,
+  parent_last_name,
+  parent_email,
+  parent_phone,
+  athlete_name,
+  athlete_age,
+  athlete_position,
+  current_team,
+  training_goal,
+  interested_in,
+  preferred_days,
+  message,
+  status,
+  notes
+) values
+(
+  'Megan',
+  'Torres',
+  'megan.torres@example.com',
+  '(949) 555-0188',
+  'Sofia Torres',
+  12,
+  'Winger',
+  'Laguna FC',
+  'Improve first touch and confidence in 1v1 situations.',
+  'Private Training',
+  'Weekday evenings',
+  'Looking for summer sessions before club tryouts.',
+  'New',
+  null
+),
+(
+  'David',
+  'Nguyen',
+  'david.nguyen@example.com',
+  '(714) 555-0116',
+  'Ethan Nguyen',
+  14,
+  'Center Midfield',
+  'Irvine Strikers',
+  'Better scanning, passing decisions, and conditioning.',
+  'Small Group Training',
+  'Saturday mornings',
+  'Can train with two teammates if there is space.',
+  'Booked',
+  'Evaluation booked for Saturday morning.'
+),
+(
+  'Laura',
+  'Bennett',
+  'laura.bennett@example.com',
+  '(949) 555-0164',
+  'Miles Bennett',
+  10,
+  'Forward',
+  null,
+  'Build shooting mechanics and enjoy training more.',
+  'Summer Camp',
+  'Flexible',
+  'Interested in a camp week after school ends.',
+  'Paid',
+  'Paid for June camp week.'
+);

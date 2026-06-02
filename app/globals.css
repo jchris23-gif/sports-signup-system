@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #f7faf7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(180deg, rgba(238, 243, 238, 0.68), rgba(255, 255, 255, 0.98) 32rem),
+    #ffffff;
+  color: #10231f;
+}
+
+::selection {
+  background: #f5b841;
+  color: #10231f;
+}
+
+.field-mark {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.68)),
+    repeating-linear-gradient(90deg, rgba(31, 122, 77, 0.1) 0 1px, transparent 1px 76px),
+    repeating-linear-gradient(0deg, rgba(31, 122, 77, 0.08) 0 1px, transparent 1px 76px);
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-turf px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-ink focus:outline-none focus:ring-2 focus:ring-turf focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:border-turf hover:text-turf focus:outline-none focus:ring-2 focus:ring-turf focus:ring-offset-2;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-turf focus:ring-2 focus:ring-turf/20;
+  }
+
+  .label {
+    @apply text-sm font-semibold text-ink;
+  }
+
+  .section-kicker {
+    @apply text-xs font-bold uppercase tracking-[0.16em] text-clay sm:text-sm;
+  }
+}
